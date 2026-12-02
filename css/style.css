@@ -935,16 +935,18 @@ img { max-width: 100%; }
 
 /* "Bento board": an asymmetric grid read row by row in the owner's chosen
    order. Programming is the feature tile, DevOps runs wide so its long list
-   stays short, and Social Skills closes the board. Tablet and mobile
-   layouts live in the Responsive block. */
+   stays short, and Social Skills closes the board. A 12-column track lets
+   the top row give Microservices a third of the width (two pills per line)
+   at the expense of Programming; the other rows keep quarter-width tiles.
+   Tablet and mobile layouts live in the Responsive block. */
 .skills-grid {
    display: grid;
-   grid-template-columns: repeat(4, minmax(0, 1fr));
+   grid-template-columns: repeat(12, minmax(0, 1fr));
    grid-template-areas:
-      "programming programming backend  microservices"
-      "persistence interchange testing  testing"
-      "frontend    devops      devops   agile"
-      "social      social      social   social";
+      "programming programming programming programming programming backend backend backend microservices microservices microservices microservices"
+      "persistence persistence persistence interchange interchange interchange testing testing testing testing testing testing"
+      "frontend frontend frontend devops devops devops devops devops devops agile agile agile"
+      "social social social social social social social social social social social social";
    gap: 18px;
 }
 .skill-devops        { grid-area: devops; }
@@ -1444,8 +1446,10 @@ img { max-width: 100%; }
 /* Responsive                                                          */
 /* ------------------------------------------------------------------ */
 
-@media (max-width: 900px) {
-   /* Skills bento: two columns, feature and wide tiles span both */
+/* Skills bento: two columns, feature and wide tiles span both. Kicks in
+   earlier than the other tablet rules because quarter-width tiles get too
+   narrow for their header + count below ~1000px. */
+@media (max-width: 1000px) {
    .skills-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
@@ -1458,6 +1462,9 @@ img { max-width: 100%; }
          "agile       agile"
          "social      social";
    }
+}
+
+@media (max-width: 900px) {
    /* Values tiles: a 2 × 2 grid rather than 3 + 1 */
    .skill-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
    .projects-grid {
