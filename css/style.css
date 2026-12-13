@@ -936,14 +936,15 @@ img { max-width: 100%; }
 /* "Bento board": an asymmetric grid read row by row in the owner's chosen
    order. Programming is the feature tile, DevOps runs wide so its long list
    stays short, and Social Skills closes the board. A 12-column track lets
-   the top row give Microservices a third of the width (two pills per line)
-   at the expense of Programming; the other rows keep quarter-width tiles.
+   the top row split evenly into thirds, so Backend and Microservices are
+   wide enough for two pills per line; the other rows keep quarter-width
+   tiles.
    Tablet and mobile layouts live in the Responsive block. */
 .skills-grid {
    display: grid;
    grid-template-columns: repeat(12, minmax(0, 1fr));
    grid-template-areas:
-      "programming programming programming programming programming backend backend backend microservices microservices microservices microservices"
+      "programming programming programming programming backend backend backend backend microservices microservices microservices microservices"
       "persistence persistence persistence interchange interchange interchange testing testing testing testing testing testing"
       "frontend frontend frontend devops devops devops devops devops devops agile agile agile"
       "social social social social social social social social social social social social";
