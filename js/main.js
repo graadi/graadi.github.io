@@ -81,6 +81,53 @@
       toggle.hidden = false;
    });
 
+   /* Hero terminal: type each line in turn. The full text is in the markup,
+      so without JS (or with reduced motion) it simply shows complete. */
+   var termLines = document.querySelectorAll(".terminal .term-line");
+   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+   if (termLines.length && !reduceMotion) {
+      var termBody = document.querySelector(".terminal-body");
+      var caret = document.querySelector(".terminal .term-caret");
+      var texts = Array.prototype.map.call(termLines, function (line) {
+         return line.textContent;
+      });
+
+      /* Hold the finished height so the hero doesn't shift while typing */
+      termBody.style.minHeight = termBody.offsetHeight + "px";
+
+      termLines.forEach(function (line) {
+         line.textContent = "";
+         line.classList.add("is-pending");
+      });
+
+      var typeLine = function (index) {
+         if (index >= termLines.length) { return; }
+         var line = termLines[index];
+         var text = texts[index];
+         var isCmd = line.classList.contains("term-cmd");
+         var typed = document.createTextNode("");
+         var pos = 0;
+
+         line.appendChild(typed);
+         if (caret) { line.appendChild(caret); }
+         line.classList.remove("is-pending");
+
+         var tick = function () {
+            if (pos < text.length) {
+               pos += isCmd ? 1 : 3;
+               typed.nodeValue = text.slice(0, pos);
+               setTimeout(tick, isCmd ? 70 : 18);
+            } else {
+               setTimeout(function () { typeLine(index + 1); }, isCmd ? 260 : 520);
+            }
+         };
+         tick();
+      };
+
+      setTimeout(function () { typeLine(0); }, 700);
+   }
+
    var revealObserver = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {
          if (entry.isIntersecting) {
