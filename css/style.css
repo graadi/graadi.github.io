@@ -872,17 +872,21 @@ img { max-width: 100%; }
    opacity: .55;
 }
 
+/* Three tracks on wide screens: the years, the trail with its markers,
+   then a card per role. Phones fold the years above each card (see the
+   Responsive block). */
 .timeline {
+   --when-w: 150px;
+   --rail-w: 72px;
    position: relative;
-   padding-left: 56px;
 }
 /* The trail: starts orange at the current role, cools to teal, fades into the past */
 .timeline::before {
    content: "";
    position: absolute;
-   left: 21px;
-   top: 6px;
-   bottom: 6px;
+   left: calc(var(--when-w) + var(--rail-w) / 2 - 1px);
+   top: 24px;
+   bottom: 24px;
    width: 2px;
    border-radius: 2px;
    background: linear-gradient(180deg, var(--accent) 0%, var(--teal) 30%, rgba(17,171,176,.35) 75%, var(--border) 90%, transparent 100%);
@@ -890,14 +894,60 @@ img { max-width: 100%; }
 
 .timeline-item {
    position: relative;
-   padding-bottom: 44px;
+   display: grid;
+   grid-template-columns: var(--when-w) var(--rail-w) minmax(0, 1fr);
+   align-items: start;
+   padding-bottom: 28px;
 }
 .timeline-item:last-child { padding-bottom: 0; }
 
+/* Years: a large start year over a smaller end, right-aligned to the trail */
+.timeline-when {
+   grid-column: 1;
+   grid-row: 1;
+   display: flex;
+   flex-direction: column;
+   align-items: flex-end;
+   gap: 2px;
+   margin: 0;
+   padding-top: 22px;
+   text-align: right;
+}
+.when-start {
+   font-size: 30px;
+   font-weight: 800;
+   line-height: 1;
+   letter-spacing: -1px;
+   color: var(--navy);
+}
+.when-end {
+   font-size: 13px;
+   font-weight: 700;
+   letter-spacing: .5px;
+   text-transform: uppercase;
+   color: var(--accent);
+}
+.when-note {
+   margin-top: 10px;
+   padding: 3px 10px;
+   border-radius: 999px;
+   font-size: 11.5px;
+   font-weight: 700;
+   white-space: nowrap;
+   color: var(--teal);
+   background: rgba(17,171,176,.1);
+   border: 1px solid rgba(17,171,176,.25);
+}
+.when-origin {
+   border-style: dashed;
+   background: rgba(17,171,176,.06);
+}
+
 .timeline-marker {
-   position: absolute;
-   left: -56px;
-   top: 0;
+   grid-column: 2;
+   grid-row: 1;
+   justify-self: center;
+   margin-top: 18px;
    width: 44px;
    height: 44px;
    border-radius: 50%;
@@ -908,36 +958,86 @@ img { max-width: 100%; }
    justify-content: center;
    font-size: 19px;
    z-index: 1;
+   transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
-.timeline-current .timeline-marker {
+.timeline-item:hover .timeline-marker {
+   border-color: var(--teal);
+   box-shadow: 0 0 0 4px rgba(17,171,176,.12);
+   transform: scale(1.06);
+}
+.timeline-current .timeline-marker,
+.timeline-current:hover .timeline-marker {
    border-color: var(--accent);
    box-shadow: 0 0 0 4px rgba(240,96,0,.15);
 }
+.timeline-current .when-start { color: var(--accent); }
 
-/* Origin: the education entry is where the trail starts, so its marker is a
-   dashed teal "trailhead" and the card carries a small eyebrow tag. The
-   trail itself fades out to transparent alongside it (see .timeline::before). */
+/* Card: the same white panel used in About */
+.timeline-card {
+   grid-column: 3;
+   grid-row: 1;
+   padding: 24px 28px;
+   border-radius: 18px;
+   background: rgba(255,255,255,.85);
+   border: 1px solid rgba(11,36,68,.08);
+   box-shadow: 0 14px 34px -26px rgba(11,36,68,.45);
+   -webkit-backdrop-filter: blur(4px);
+           backdrop-filter: blur(4px);
+   transition: border-color .25s ease, box-shadow .25s ease;
+}
+.timeline-item:hover .timeline-card {
+   border-color: rgba(17,171,176,.3);
+   box-shadow: 0 20px 40px -26px rgba(11,36,68,.5);
+}
+/* Current role: the gradient edge and two-tone glow of About's "Currently" card */
+.timeline-current .timeline-card,
+.timeline-current:hover .timeline-card {
+   border: 1px solid transparent;
+   background:
+      linear-gradient(var(--white), var(--white)) padding-box,
+      linear-gradient(135deg, rgba(17,171,176,.65), rgba(240,96,0,.55)) border-box;
+   box-shadow:
+      -18px -18px 60px -30px rgba(17,171,176,.35),
+      18px 22px 60px -30px rgba(240,96,0,.28),
+      0 20px 44px -30px rgba(11,36,68,.35);
+}
+/* Origin: the education entry is where the trail starts, so its marker and
+   card are dashed teal "trailheads" */
 .timeline-origin .timeline-marker {
    border: 2px dashed var(--teal);
    background: #F2FAFA;
 }
-/* Fixed 24px height, offset so its centre lines up with the 44px marker */
-.timeline-origin-tag {
-   display: inline-flex;
+.timeline-origin .timeline-card {
+   border: 1px dashed rgba(17,171,176,.45);
+   background: rgba(242,250,250,.85);
+}
+
+.timeline-head {
+   display: flex;
    align-items: center;
-   gap: 4px;
-   box-sizing: border-box;
-   height: 24px;
-   margin: 10px 0 12px;
-   padding: 0 10px;
-   border: 1px dashed rgba(17,171,176,.55);
-   border-radius: 999px;
-   font-size: 11px;
-   font-weight: 700;
-   letter-spacing: .5px;
-   text-transform: uppercase;
-   color: var(--teal);
-   background: rgba(17,171,176,.06);
+   gap: 14px;
+   margin-bottom: 14px;
+}
+.org-logo {
+   flex: none;
+   width: 44px;
+   height: 44px;
+   padding: 5px;
+   border-radius: 12px;
+   object-fit: contain;
+   background: var(--white);
+   box-shadow: 0 4px 14px -6px rgba(11,36,68,.35), inset 0 0 0 1px rgba(11,36,68,.06);
+}
+.timeline-card h3 {
+   font-size: 19px;
+   margin: 0 0 2px;
+   color: var(--navy);
+}
+.timeline-org {
+   font-size: 14px;
+   font-weight: 600;
+   color: var(--muted);
+   margin: 0;
 }
 .timeline-org a {
    border-bottom: 1px dotted var(--muted-light);
@@ -948,43 +1048,15 @@ img { max-width: 100%; }
    color: var(--teal);
    border-color: var(--teal);
 }
-
-.timeline-card h3 {
-   font-size: 19px;
-   margin-bottom: 4px;
-}
-.timeline-date {
-   font-size: 13px;
-   font-weight: 700;
-   letter-spacing: .5px;
-   text-transform: uppercase;
-   color: var(--accent);
-   margin-bottom: 6px;
-}
-.timeline-org {
-   display: flex;
-   align-items: center;
-   gap: 8px;
-   font-size: 14px;
-   font-weight: 600;
-   color: var(--muted);
-   margin-bottom: 10px;
-}
-.org-logo {
-   height: 20px;
-   width: auto;
-   max-width: 72px;
-   object-fit: contain;
-   flex-shrink: 0;
-}
-.timeline-card p:not(.timeline-date):not(.timeline-org) {
+.timeline-card > p {
    color: var(--muted);
    font-size: 15px;
    margin-bottom: 0;
 }
-
-.timeline-card p:not(.timeline-date):not(.timeline-org) + p {
-   margin-top: 12px;
+.timeline-card > p + p { margin-top: 12px; }
+.timeline-achievements p:not(.label) {
+   color: var(--muted);
+   font-size: 14px;
 }
 
 .timeline-list {
@@ -1019,14 +1091,17 @@ img { max-width: 100%; }
    padding-top: 0;
 }
 
-/* Key modules: light-theme take on the Skills section's pill tags */
-.module-tags {
+/* Key modules and the current stack: light-theme take on the Skills
+   section's pill tags */
+.module-tags,
+.timeline-tags {
    display: flex;
    flex-wrap: wrap;
    gap: 8px;
    margin-top: 12px;
 }
-.module-tags li {
+.module-tags li,
+.timeline-tags li {
    display: flex;
    align-items: center;
    gap: 6px;
@@ -1785,6 +1860,33 @@ img { max-width: 100%; }
 }
 
 @media (max-width: 900px) {
+   /* Timeline: two tracks, with the years sitting above each card */
+   .timeline { --rail-w: 52px; }
+   .timeline::before { left: calc(var(--rail-w) / 2 - 1px); }
+   .timeline-item {
+      grid-template-columns: var(--rail-w) minmax(0, 1fr);
+      padding-bottom: 22px;
+   }
+   .timeline-when {
+      grid-column: 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 8px 0 12px;
+      text-align: left;
+   }
+   .when-start { font-size: 22px; }
+   .when-note { margin-top: 0; }
+   .timeline-marker {
+      grid-column: 1;
+      margin-top: 0;
+   }
+   .timeline-card {
+      grid-column: 2;
+      grid-row: 2;
+   }
+
    /* Values tiles: a 2 × 2 grid rather than 3 + 1 */
    .skill-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
    .projects-grid {
@@ -1871,16 +1973,17 @@ img { max-width: 100%; }
    .project-card-featured { grid-column: auto; }
    .project-card { padding: 20px; }
 
-   .timeline { padding-left: 46px; }
-   .timeline::before { left: 17px; }
+   .timeline { --rail-w: 48px; }
+   .timeline-when { padding-left: 6px; }
    .timeline-marker {
-      left: -46px;
       width: 36px;
       height: 36px;
       font-size: 16px;
    }
-   /* Keep the origin tag centred on the smaller 36px marker */
-   .timeline-origin-tag { margin-top: 6px; }
+   .timeline-card { padding: 20px 18px; }
+   .timeline-head { align-items: flex-start; }
+   .org-logo { width: 40px; height: 40px; }
+   .timeline-card h3 { font-size: 17px; }
 }
 
 @media (max-width: 400px) {
