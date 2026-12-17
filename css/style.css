@@ -1642,10 +1642,12 @@ img { max-width: 100%; }
    margin-bottom: 40px;
 }
 
+/* The site itself runs full width as the featured card; the other
+   projects and "More on GitHub" share one even row beneath it */
 .projects-grid {
    display: grid;
-   grid-template-columns: repeat(3, 1fr);
-   gap: 24px;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 20px;
 }
 
 .project-card {
@@ -1654,10 +1656,10 @@ img { max-width: 100%; }
    flex-direction: column;
    background: rgba(255,255,255,.85);
    border: 1px solid rgba(11,36,68,.08);
-   border-radius: 16px;
-   padding: 24px;
+   border-radius: 18px;
+   padding: 26px;
    overflow: hidden;
-   box-shadow: 0 10px 30px -18px rgba(11,36,68,.35);
+   box-shadow: 0 14px 34px -26px rgba(11,36,68,.45);
    -webkit-backdrop-filter: blur(4px);
            backdrop-filter: blur(4px);
 }
@@ -1690,11 +1692,183 @@ img { max-width: 100%; }
    .project-card::before { transition: none; }
 }
 
+/* Featured: text on the left, a miniature of the live site on the right,
+   inside the gradient edge and glow used for the "Currently" card */
 .project-card-featured {
-   grid-column: span 2;
+   grid-column: 1 / -1;
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+   align-items: center;
+   gap: clamp(28px, 4vw, 56px);
+   padding: 32px;
+   border: 1px solid transparent;
    background:
-      radial-gradient(ellipse 60% 80% at 100% 0%, rgba(17,171,176,.08), transparent 70%),
-      rgba(255,255,255,.9);
+      linear-gradient(var(--white), var(--white)) padding-box,
+      linear-gradient(135deg, rgba(17,171,176,.65), rgba(240,96,0,.55)) border-box;
+   box-shadow:
+      -18px -18px 60px -30px rgba(17,171,176,.35),
+      18px 22px 60px -30px rgba(240,96,0,.28),
+      0 20px 44px -30px rgba(11,36,68,.35);
+}
+.project-card-featured::before { display: none; }
+.project-card-featured.in-view:hover {
+   border-color: transparent;
+   box-shadow:
+      -18px -18px 60px -26px rgba(17,171,176,.45),
+      18px 22px 60px -26px rgba(240,96,0,.35),
+      0 24px 48px -30px rgba(11,36,68,.4);
+}
+.project-body {
+   display: flex;
+   flex-direction: column;
+   height: 100%;
+}
+.project-card.project-card-featured h3 { font-size: 24px; }
+.project-card-featured .project-desc { font-size: 15.5px; }
+
+/* Browser window: a CSS-drawn miniature of the hero, no image needed */
+.project-preview {
+   container-type: inline-size; /* the miniature scales with its own width */
+   border-radius: 12px;
+   overflow: hidden;
+   background: var(--near-black);
+   box-shadow: 0 24px 50px -24px rgba(11,36,68,.6), 0 0 0 1px rgba(11,36,68,.12);
+   transform: perspective(1200px) rotateY(-5deg) rotateX(2deg);
+   transition: transform .5s ease;
+}
+.project-card-featured:hover .project-preview { transform: none; }
+.preview-bar {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   padding: 9px 12px;
+   background: #1E2430;
+}
+.preview-bar > span:not(.preview-url) {
+   width: 9px;
+   height: 9px;
+   border-radius: 50%;
+   background: #FF5F57;
+}
+.preview-bar > span:nth-child(2) { background: #FEBC2E; }
+.preview-bar > span:nth-child(3) { background: #28C840; }
+.preview-url {
+   flex: 1;
+   margin-left: 10px;
+   padding: 3px 10px;
+   border-radius: 6px;
+   background: rgba(255,255,255,.07);
+   font-size: 11px;
+   color: rgba(255,255,255,.55);
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+.preview-screen {
+   aspect-ratio: 16 / 9;
+   display: flex;
+   flex-direction: column;
+   padding: 4% 6% 6%;
+   background:
+      radial-gradient(circle at 20% 20%, rgba(17,171,176,.28), transparent 50%),
+      radial-gradient(circle at 80% 85%, rgba(240,96,0,.22), transparent 50%),
+      radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.5px) 0 0 / 14px 14px,
+      linear-gradient(160deg, var(--near-black), var(--navy));
+}
+.preview-nav {
+   display: flex;
+   align-items: center;
+   gap: 6%;
+}
+.preview-nav i {
+   width: 14px;
+   height: 14px;
+   margin-right: auto;
+   border-radius: 4px;
+   background: linear-gradient(135deg, var(--teal), var(--accent));
+}
+.preview-nav b {
+   width: 8%;
+   height: 4px;
+   border-radius: 2px;
+   background: rgba(255,255,255,.35);
+}
+.preview-hero {
+   flex: 1;
+   display: grid;
+   grid-template-columns: 1.1fr 1fr;
+   align-items: center;
+   gap: 7%;
+}
+.preview-intro {
+   display: flex;
+   flex-direction: column;
+   gap: 7px;
+}
+.preview-lead {
+   font-family: 'Caveat', cursive;
+   font-weight: 700;
+   font-size: 3.4cqw;
+   line-height: 1;
+   color: var(--accent);
+   transform: rotate(-4deg);
+   transform-origin: left;
+}
+.preview-name {
+   font-size: 4.3cqw;
+   font-weight: 800;
+   line-height: 1;
+   letter-spacing: -.5px;
+   color: var(--white);
+   white-space: nowrap;
+}
+.preview-line {
+   height: 4px;
+   width: 90%;
+   border-radius: 2px;
+   background: rgba(255,255,255,.3);
+}
+.preview-line-short { width: 62%; background: rgba(255,255,255,.18); }
+.preview-buttons {
+   display: flex;
+   gap: 6px;
+   margin-top: 4px;
+}
+.preview-buttons i {
+   width: 34%;
+   height: 12px;
+   border-radius: 999px;
+   background: var(--accent);
+}
+.preview-buttons i + i {
+   width: 26%;
+   background: transparent;
+   box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.preview-term {
+   display: flex;
+   flex-direction: column;
+   gap: 7px;
+   padding: 12% 10%;
+   border-radius: 8px;
+   background: rgba(10,16,28,.85);
+   box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 0 30px -6px rgba(17,171,176,.4);
+}
+.preview-term i {
+   height: 4px;
+   width: 80%;
+   border-radius: 2px;
+   background: rgba(255,255,255,.35);
+}
+.preview-term i:nth-child(even) { width: 60%; background: rgba(17,171,176,.55); }
+.preview-term .preview-accent {
+   width: 70%;
+   background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .project-preview,
+   .project-card-featured:hover .project-preview { transform: none; }
 }
 
 .project-card-top {
@@ -1707,8 +1881,8 @@ img { max-width: 100%; }
 
 .project-icon {
    flex-shrink: 0;
-   width: 40px;
-   height: 40px;
+   width: 44px;
+   height: 44px;
    border-radius: 12px;
    background: linear-gradient(135deg, rgba(17,171,176,.18), rgba(240,96,0,.16));
    box-shadow: inset 0 0 0 1px rgba(11,36,68,.05);
@@ -1753,15 +1927,18 @@ img { max-width: 100%; }
    gap: 8px;
    margin-bottom: 20px;
 }
+/* Same light pills as the Career Timeline */
 .project-tags li {
    display: flex;
    align-items: center;
    gap: 6px;
    font-size: 12.5px;
-   padding: 5px 11px;
+   font-weight: 600;
+   padding: 6px 12px;
    border-radius: 999px;
-   background: rgba(11,36,68,.05);
-   color: var(--ink);
+   border: 1px solid var(--border);
+   background: var(--white);
+   color: var(--navy);
 }
 
 /* Pushed to the bottom so link rows line up across cards of different lengths */
@@ -1794,7 +1971,6 @@ img { max-width: 100%; }
 
 /* "More on GitHub": a dashed, open-ended card that invites a click */
 .project-card-more {
-   grid-column: span 2;
    align-items: center;
    justify-content: center;
    text-align: center;
@@ -1948,10 +2124,18 @@ img { max-width: 100%; }
 
    /* Values tiles: a 2 × 2 grid rather than 3 + 1 */
    .skill-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   /* Projects: the preview drops under the featured text, the two
+      projects pair up, and "More on GitHub" runs full width */
    .projects-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
    }
-   .project-card-more { grid-column: auto; }
+   .project-card-featured { grid-template-columns: minmax(0, 1fr); }
+   .project-preview {
+      width: 100%;
+      max-width: 560px;
+      justify-self: center;
+   }
+   .project-card-more { grid-column: 1 / -1; }
 }
 
 @media (max-width: 700px) {
@@ -2029,8 +2213,9 @@ img { max-width: 100%; }
       grid-template-columns: 1fr;
       gap: 18px;
    }
-   .project-card-featured { grid-column: auto; }
    .project-card { padding: 20px; }
+   .project-card-featured { padding: 22px; gap: 24px; }
+   .project-card.project-card-featured h3 { font-size: 20px; }
 
    .timeline { --rail-w: 48px; }
    .timeline-when { padding-left: 6px; }
