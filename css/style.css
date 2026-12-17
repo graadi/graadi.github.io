@@ -1264,65 +1264,112 @@ img { max-width: 100%; }
    opacity: .22;
 }
 
-/* Legend for the colour-coded pills below */
+/* Key: the three pill colours as toggle buttons that highlight their
+   skills across the board (wired in js/main.js), with counts and a total */
+.skill-key {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px 24px;
+   margin: -18px 0 30px;
+}
 .skill-legend {
    display: flex;
    flex-wrap: wrap;
-   gap: 8px 20px;
-   margin: -18px 0 30px;
-   font-size: 12.5px;
-   font-weight: 600;
-   color: rgba(255,255,255,.6);
-}
-.skill-legend li {
-   display: flex;
-   align-items: center;
    gap: 8px;
 }
-.skill-legend li::before {
+.skill-legend button {
+   --dot: 17,171,176;
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   min-height: 36px;
+   padding: 0 14px;
+   border-radius: 999px;
+   border: 1px solid rgba(255,255,255,.12);
+   background: rgba(255,255,255,.04);
+   font: inherit;
+   font-size: 12.5px;
+   font-weight: 600;
+   color: rgba(255,255,255,.7);
+   cursor: pointer;
+   transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+.skill-legend button::before {
    content: "";
    width: 10px;
    height: 10px;
    border-radius: 50%;
-   background: var(--teal);
-   box-shadow: 0 0 0 3px rgba(17,171,176,.2);
+   background: rgb(var(--dot));
+   box-shadow: 0 0 0 3px rgba(var(--dot), .2);
 }
-.skill-legend .is-lang::before {
-   background: var(--accent);
-   box-shadow: 0 0 0 3px rgba(240,96,0,.2);
+.skill-legend .is-lang     { --dot: 240,96,0; }
+.skill-legend .is-practice { --dot: 169,173,178; }
+.skill-legend button:hover {
+   color: var(--white);
+   border-color: rgba(var(--dot), .6);
 }
-.skill-legend .is-practice::before {
-   background: var(--muted-light);
-   box-shadow: 0 0 0 3px rgba(169,173,178,.2);
+.skill-legend button[aria-pressed="true"] {
+   color: var(--white);
+   border-color: rgba(var(--dot), .85);
+   background: rgba(var(--dot), .2);
+}
+.skill-legend button:focus-visible {
+   outline: 2px solid var(--teal);
+   outline-offset: 3px;
+}
+.skill-legend-count {
+   color: rgba(255,255,255,.45);
+   font-weight: 700;
+}
+.skill-legend-count:empty { display: none; }
+.skill-total {
+   margin: 0;
+   font-size: 13px;
+   color: rgba(255,255,255,.55);
+}
+.skill-total:has(.skill-total-value:empty) { display: none; }
+.skill-total-value {
+   font-size: 22px;
+   font-weight: 800;
+   letter-spacing: -.5px;
+   margin-right: 4px;
+   background: linear-gradient(135deg, var(--teal), var(--accent));
+   -webkit-background-clip: text;
+           background-clip: text;
+   color: transparent;
 }
 
-/* "Bento board": an asymmetric grid read row by row in the owner's chosen
-   order. Programming is the feature tile, DevOps runs wide so its long list
-   stays short, and Social Skills closes the board. A 12-column track lets
-   the top row split evenly into thirds, so Backend and Microservices are
-   wide enough for two pills per line; the other rows keep quarter-width
-   tiles.
-   Tablet and mobile layouts live in the Responsive block. */
+/* Highlight: pills outside the chosen colour fade back */
+.skills-grid[data-filter] .skill-tags li {
+   transition: opacity .3s ease, filter .3s ease, background .3s ease, border-color .3s ease, color .3s ease;
+}
+.skills-grid[data-filter="lang"] .skill-tags li:not(.is-lang),
+.skills-grid[data-filter="practice"] .skill-tags li:not(.is-practice),
+.skills-grid[data-filter="tool"] .skill-tags li.is-lang,
+.skills-grid[data-filter="tool"] .skill-tags li.is-practice {
+   opacity: .2;
+   filter: grayscale(1);
+}
+
+/* Board: three columns grouped by theme (code; services and data; quality
+   and delivery). Cards are only as tall as their pills, and the last card
+   in each column stretches so all three columns end on one line. Social
+   Skills closes the board at full width. Tablet and mobile layouts live in
+   the Responsive block. */
 .skills-grid {
    display: grid;
-   grid-template-columns: repeat(12, minmax(0, 1fr));
-   grid-template-areas:
-      "programming programming programming programming backend backend backend backend microservices microservices microservices microservices"
-      "persistence persistence persistence interchange interchange interchange testing testing testing testing testing testing"
-      "frontend frontend frontend devops devops devops devops devops devops agile agile agile"
-      "social social social social social social social social social social social social";
+   grid-template-columns: repeat(3, minmax(0, 1fr));
    gap: 18px;
 }
-.skill-devops        { grid-area: devops; }
-.skill-programming   { grid-area: programming; }
-.skill-backend       { grid-area: backend; }
-.skill-testing       { grid-area: testing; }
-.skill-interchange   { grid-area: interchange; }
-.skill-persistence   { grid-area: persistence; }
-.skill-microservices { grid-area: microservices; }
-.skill-frontend      { grid-area: frontend; }
-.skill-agile         { grid-area: agile; }
-.skill-social        { grid-area: social; }
+.skills-col {
+   display: flex;
+   flex-direction: column;
+   gap: 18px;
+}
+.skills-col > .skill-card:last-child { flex: 1; }
+.skill-social { grid-column: 1 / -1; }
 
 .skill-card {
    position: relative;
@@ -1845,18 +1892,30 @@ img { max-width: 100%; }
    .terminal-body { min-height: 0; }
    .hero { padding-bottom: 120px; }
 
+   /* Skills: two columns; the theme columns dissolve so cards with similar
+      pill counts pair up, and the rest run full width */
    .skills-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
-         "programming programming"
-         "backend     microservices"
-         "persistence interchange"
-         "testing     testing"
-         "frontend    frontend"
-         "devops      devops"
-         "agile       agile"
-         "social      social";
+         "programming   programming"
+         "microservices testing"
+         "backend       persistence"
+         "frontend      agile"
+         "interchange   interchange"
+         "devops        devops"
+         "social        social";
    }
+   .skills-col { display: contents; }
+   .skill-programming   { grid-area: programming; }
+   .skill-backend       { grid-area: backend; }
+   .skill-microservices { grid-area: microservices; }
+   .skill-persistence   { grid-area: persistence; }
+   .skill-interchange   { grid-area: interchange; }
+   .skill-testing       { grid-area: testing; }
+   .skill-frontend      { grid-area: frontend; }
+   .skill-agile         { grid-area: agile; }
+   .skill-devops        { grid-area: devops; }
+   .skill-social        { grid-area: social; }
 }
 
 @media (max-width: 900px) {
@@ -1958,7 +2017,7 @@ img { max-width: 100%; }
       grid-template-areas: none;
       gap: 14px;
    }
-   .skills-grid > .skill-card { grid-area: auto; }
+   .skills-grid .skill-card { grid-area: auto; }
    .skill-card-feature { padding: 22px; }
    .skill-card-feature .skill-card-header h3 { font-size: 17px; }
    .skill-card-feature .skill-tags li { font-size: 13px; padding: 6px 12px; }

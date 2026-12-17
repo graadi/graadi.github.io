@@ -128,6 +128,41 @@
       setTimeout(function () { typeLine(0); }, 700);
    }
 
+   /* Skills key: count each pill colour, show the total, and let each
+      colour toggle a highlight of its pills across the board */
+   var skillsGrid = document.querySelector(".skills-grid");
+   var keyButtons = document.querySelectorAll(".skill-legend button[data-filter]");
+
+   if (skillsGrid && keyButtons.length) {
+      var pills = skillsGrid.querySelectorAll(".skill-tags li");
+      var counts = { lang: 0, tool: 0, practice: 0 };
+      Array.prototype.forEach.call(pills, function (pill) {
+         if (pill.classList.contains("is-lang")) { counts.lang++; }
+         else if (pill.classList.contains("is-practice")) { counts.practice++; }
+         else { counts.tool++; }
+      });
+
+      var total = document.querySelector(".skill-total-value");
+      if (total) { total.textContent = pills.length; }
+
+      keyButtons.forEach(function (button) {
+         var filter = button.getAttribute("data-filter");
+         var count = button.querySelector(".skill-legend-count");
+         if (count) { count.textContent = counts[filter]; }
+
+         button.addEventListener("click", function () {
+            var isOn = button.getAttribute("aria-pressed") === "true";
+            keyButtons.forEach(function (other) { other.setAttribute("aria-pressed", "false"); });
+            if (isOn) {
+               skillsGrid.removeAttribute("data-filter");
+            } else {
+               button.setAttribute("aria-pressed", "true");
+               skillsGrid.setAttribute("data-filter", filter);
+            }
+         });
+      });
+   }
+
    var revealObserver = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {
          if (entry.isIntersecting) {

@@ -473,180 +473,189 @@
       <div class="section-inner">
          <h2 class="reveal">🛠️ Skills</h2>
 
-         <ul class="skill-legend reveal" aria-label="Key">
-            <li class="is-lang">Languages</li>
-            <li>Frameworks &amp; tools</li>
-            <li class="is-practice">Practices</li>
-         </ul>
+         <div class="skill-key reveal">
+            <ul class="skill-legend" aria-label="Key: select a colour to highlight its skills">
+               <li><button type="button" class="is-lang" data-filter="lang" aria-pressed="false">Languages <span class="skill-legend-count"></span></button></li>
+               <li><button type="button" data-filter="tool" aria-pressed="false">Frameworks &amp; tools <span class="skill-legend-count"></span></button></li>
+               <li><button type="button" class="is-practice" data-filter="practice" aria-pressed="false">Practices <span class="skill-legend-count"></span></button></li>
+            </ul>
+            <p class="skill-total"><span class="skill-total-value"></span> skills across 9 areas</p>
+         </div>
 
          <div class="skills-grid">
 
-            <div class="skill-card skill-card-feature skill-programming reveal">
-               <span class="skill-watermark" aria-hidden="true">💻</span>
-               <div class="skill-card-header">
-                  <span class="skill-icon">💻</span>
-                  <h3>Programming</h3>
+            <div class="skills-col">
+               <div class="skill-card skill-card-feature skill-programming reveal">
+                  <span class="skill-watermark" aria-hidden="true">💻</span>
+                  <div class="skill-card-header">
+                     <span class="skill-icon">💻</span>
+                     <h3>Programming</h3>
+                  </div>
+                  <ul class="skill-tags">
+                     <li class="is-lang"><img class="skill-logo" src="images/skills/java.svg" alt="" width="16" height="16"> Java 21</li>
+                     <li class="is-lang"><img class="skill-logo" src="images/skills/groovy.svg" alt="" width="16" height="16"> Groovy</li>
+                     <li class="is-lang"><img class="skill-logo" src="images/skills/javascript.svg" alt="" width="16" height="16"> JavaScript</li>
+                     <li class="is-lang"><img class="skill-logo" src="images/skills/typescript.svg" alt="" width="16" height="16"> TypeScript</li>
+                     <li class="is-lang"><img class="skill-logo" src="images/skills/python.svg" alt="" width="16" height="16"> Python</li>
+                     <li class="is-practice">🧩 OOP</li>
+                     <li class="is-practice">🏛️ SOLID Principles</li>
+                     <li class="is-practice">🧼 Clean Code</li>
+                     <li class="is-practice">📐 OOP Design Patterns</li>
+                  </ul>
                </div>
-               <ul class="skill-tags">
-                  <li class="is-lang"><img class="skill-logo" src="images/skills/java.svg" alt="" width="16" height="16"> Java 21</li>
-                  <li class="is-lang"><img class="skill-logo" src="images/skills/groovy.svg" alt="" width="16" height="16"> Groovy</li>
-                  <li class="is-lang"><img class="skill-logo" src="images/skills/javascript.svg" alt="" width="16" height="16"> JavaScript</li>
-                  <li class="is-lang"><img class="skill-logo" src="images/skills/typescript.svg" alt="" width="16" height="16"> TypeScript</li>
-                  <li class="is-lang"><img class="skill-logo" src="images/skills/python.svg" alt="" width="16" height="16"> Python</li>
-                  <li class="is-practice">🧩 OOP</li>
-                  <li class="is-practice">🏛️ SOLID Principles</li>
-                  <li class="is-practice">🧼 Clean Code</li>
-                  <li class="is-practice">📐 OOP Design Patterns</li>
-               </ul>
+
+               <div class="skill-card skill-backend reveal">
+                  <span class="skill-watermark" aria-hidden="true">🧱</span>
+                  <div class="skill-card-header">
+                     <span class="skill-icon">🧱</span>
+                     <h3>Backend</h3>
+                  </div>
+                  <ul class="skill-tags">
+                     <li><img class="skill-logo" src="images/skills/springboot.svg" alt="" width="16" height="16"> Spring Boot</li>
+                     <li><img class="skill-logo" src="images/skills/spring.svg" alt="" width="16" height="16"> Spring MVC</li>
+                     <li><img class="skill-logo" src="images/skills/spring.svg" alt="" width="16" height="16"> Spring Batch</li>
+                     <li><img class="skill-logo" src="images/skills/spring.svg" alt="" width="16" height="16"> Spring JPA</li>
+                     <li><img class="skill-logo" src="images/skills/hibernate.svg" alt="" width="16" height="16"> Hibernate</li>
+                     <li><img class="skill-logo" src="images/skills/java.svg" alt="" width="16" height="16"> JSP &amp; JSTL</li>
+                     <li><img class="skill-logo" src="images/skills/java.svg" alt="" width="16" height="16"> Servlets</li>
+                     <li class="is-practice">🔗 REST</li>
+                     <li><img class="skill-logo" src="images/skills/graphql.svg" alt="" width="16" height="16"> GraphQL</li>
+                     <li><img class="skill-logo" src="images/skills/maven.svg" alt="" width="16" height="16"> Maven</li>
+                  </ul>
+               </div>
+
+               <div class="skill-card skill-frontend reveal">
+                  <span class="skill-watermark" aria-hidden="true">🎨</span>
+                  <div class="skill-card-header">
+                     <span class="skill-icon">🎨</span>
+                     <h3>Frontend</h3>
+                  </div>
+                  <ul class="skill-tags">
+                     <li class="is-lang"><img class="skill-logo" src="images/skills/html5.svg" alt="" width="16" height="16"> HTML</li>
+                     <li class="is-lang"><img class="skill-logo" src="images/skills/css3.svg" alt="" width="16" height="16"> CSS</li>
+                     <li><img class="skill-logo" src="images/skills/react.svg" alt="" width="16" height="16"> React</li>
+                     <li><img class="skill-logo" src="images/skills/nodejs.svg" alt="" width="16" height="16"> Node.js</li>
+                  </ul>
+               </div>
             </div>
 
-            <div class="skill-card skill-backend reveal">
-               <span class="skill-watermark" aria-hidden="true">🧱</span>
-               <div class="skill-card-header">
-                  <span class="skill-icon">🧱</span>
-                  <h3>Backend</h3>
+            <div class="skills-col">
+               <div class="skill-card skill-microservices reveal">
+                  <span class="skill-watermark" aria-hidden="true">🕸️</span>
+                  <div class="skill-card-header">
+                     <span class="skill-icon">🕸️</span>
+                     <h3>Microservices</h3>
+                  </div>
+                  <ul class="skill-tags">
+                     <li><img class="skill-logo" src="images/skills/aws-sqs.svg" alt="" width="16" height="16"> AWS SQS</li>
+                     <li><img class="skill-logo" src="images/skills/aws-kinesis.svg" alt="" width="16" height="16"> AWS Kinesis</li>
+                     <li><img class="skill-logo" src="images/skills/aws-lambda.svg" alt="" width="16" height="16"> AWS Lambdas</li>
+                     <li><img class="skill-logo" src="images/skills/spring.svg" alt="" width="16" height="16"> Spring Cloud</li>
+                     <li><img class="skill-logo" src="images/skills/elasticsearch.svg" alt="" width="16" height="16"> Elasticsearch</li>
+                     <li>🛡️ Resilience4j</li>
+                     <li><img class="skill-logo" src="images/skills/aws-api-gateway.svg" alt="" width="16" height="16"> API Gateway</li>
+                     <li><img class="skill-logo" src="images/skills/swagger.svg" alt="" width="16" height="16"> OpenAPI / Swagger</li>
+                     <li title="Micrometer, OpenTelemetry, Prometheus / Grafana, distributed tracing"><img class="skill-logo" src="images/skills/opentelemetry.svg" alt="" width="16" height="16"> Observability</li>
+                     <li title="Spring Cloud Contract / Pact">🤝 Contract Testing</li>
+                     <li class="is-practice">🏗️ Domain-Driven Design</li>
+                  </ul>
                </div>
-               <ul class="skill-tags">
-                  <li><img class="skill-logo" src="images/skills/springboot.svg" alt="" width="16" height="16"> Spring Boot</li>
-                  <li><img class="skill-logo" src="images/skills/spring.svg" alt="" width="16" height="16"> Spring MVC</li>
-                  <li><img class="skill-logo" src="images/skills/spring.svg" alt="" width="16" height="16"> Spring Batch</li>
-                  <li><img class="skill-logo" src="images/skills/spring.svg" alt="" width="16" height="16"> Spring JPA</li>
-                  <li><img class="skill-logo" src="images/skills/hibernate.svg" alt="" width="16" height="16"> Hibernate</li>
-                  <li><img class="skill-logo" src="images/skills/java.svg" alt="" width="16" height="16"> JSP &amp; JSTL</li>
-                  <li><img class="skill-logo" src="images/skills/java.svg" alt="" width="16" height="16"> Servlets</li>
-                  <li class="is-practice">🔗 REST</li>
-                  <li><img class="skill-logo" src="images/skills/graphql.svg" alt="" width="16" height="16"> GraphQL</li>
-                  <li><img class="skill-logo" src="images/skills/maven.svg" alt="" width="16" height="16"> Maven</li>
-               </ul>
+
+               <div class="skill-card skill-interchange reveal">
+                  <span class="skill-watermark" aria-hidden="true">🔄</span>
+                  <div class="skill-card-header">
+                     <span class="skill-icon">🔄</span>
+                     <h3>Data Interchange</h3>
+                  </div>
+                  <ul class="skill-tags">
+                     <li>📊 CSV</li>
+                     <li><img class="skill-logo" src="images/skills/xml.svg" alt="" width="16" height="16"> XML</li>
+                     <li><img class="skill-logo" src="images/skills/json.svg" alt="" width="16" height="16"> JSON</li>
+                     <li><img class="skill-logo" src="images/skills/mongodb.svg" alt="" width="16" height="16"> BSON</li>
+                     <li class="is-lang">🔀 XSL</li>
+                     <li class="is-lang">🧭 XPath</li>
+                     <li>🔧 JQ</li>
+                     <li>🧵 Jackson</li>
+                  </ul>
+               </div>
+
+               <div class="skill-card skill-persistence reveal">
+                  <span class="skill-watermark" aria-hidden="true">🗄️</span>
+                  <div class="skill-card-header">
+                     <span class="skill-icon">🗄️</span>
+                     <h3>Data Persistence</h3>
+                  </div>
+                  <ul class="skill-tags">
+                     <li><img class="skill-logo" src="images/skills/mysql.svg" alt="" width="16" height="16"> MySQL</li>
+                     <li><img class="skill-logo" src="images/skills/mssql.svg" alt="" width="16" height="16"> MS-SQL</li>
+                     <li><img class="skill-logo" src="images/skills/postgresql.svg" alt="" width="16" height="16"> PostgreSQL</li>
+                     <li><img class="skill-logo" src="images/skills/aws-aurora.svg" alt="" width="16" height="16"> Amazon Aurora</li>
+                     <li><img class="skill-logo" src="images/skills/mongodb.svg" alt="" width="16" height="16"> MongoDB</li>
+                     <li><img class="skill-logo" src="images/skills/redis.svg" alt="" width="16" height="16"> Redis</li>
+                     <li><img class="skill-logo" src="images/skills/azure.svg" alt="" width="16" height="16"> Azure Storage</li>
+                  </ul>
+               </div>
             </div>
 
-            <div class="skill-card skill-microservices reveal">
-               <span class="skill-watermark" aria-hidden="true">🕸️</span>
-               <div class="skill-card-header">
-                  <span class="skill-icon">🕸️</span>
-                  <h3>Microservices</h3>
+            <div class="skills-col">
+               <div class="skill-card skill-testing reveal">
+                  <span class="skill-watermark" aria-hidden="true">✅</span>
+                  <div class="skill-card-header">
+                     <span class="skill-icon">✅</span>
+                     <h3>Testing</h3>
+                  </div>
+                  <ul class="skill-tags">
+                     <li><img class="skill-logo" src="images/skills/junit.svg" alt="" width="16" height="16"> JUnit</li>
+                     <li><img class="skill-logo" src="images/skills/assertj.png" alt="" width="16" height="16"> AssertJ</li>
+                     <li>🎭 Mockito</li>
+                     <li>🎯 Hamcrest</li>
+                     <li>💪 PowerMock</li>
+                     <li>🧪 EasyMock</li>
+                     <li>🕸️ WireMock</li>
+                     <li>📋 REST-Assured</li>
+                     <li>🫙 Testcontainers</li>
+                     <li>🧰 LocalStack</li>
+                     <li>☁️ Floci</li>
+                  </ul>
                </div>
-               <ul class="skill-tags">
-                  <li><img class="skill-logo" src="images/skills/aws-sqs.svg" alt="" width="16" height="16"> AWS SQS</li>
-                  <li><img class="skill-logo" src="images/skills/aws-kinesis.svg" alt="" width="16" height="16"> AWS Kinesis</li>
-                  <li><img class="skill-logo" src="images/skills/aws-lambda.svg" alt="" width="16" height="16"> AWS Lambdas</li>
-                  <li><img class="skill-logo" src="images/skills/spring.svg" alt="" width="16" height="16"> Spring Cloud</li>
-                  <li><img class="skill-logo" src="images/skills/elasticsearch.svg" alt="" width="16" height="16"> Elasticsearch</li>
-                  <li>🛡️ Resilience4j</li>
-                  <li><img class="skill-logo" src="images/skills/aws-api-gateway.svg" alt="" width="16" height="16"> API Gateway</li>
-                  <li><img class="skill-logo" src="images/skills/swagger.svg" alt="" width="16" height="16"> OpenAPI / Swagger</li>
-                  <li title="Micrometer, OpenTelemetry, Prometheus / Grafana, distributed tracing"><img class="skill-logo" src="images/skills/opentelemetry.svg" alt="" width="16" height="16"> Observability</li>
-                  <li title="Spring Cloud Contract / Pact">🤝 Contract Testing</li>
-                  <li class="is-practice">🏗️ Domain-Driven Design</li>
-               </ul>
-            </div>
 
-            <div class="skill-card skill-persistence reveal">
-               <span class="skill-watermark" aria-hidden="true">🗄️</span>
-               <div class="skill-card-header">
-                  <span class="skill-icon">🗄️</span>
-                  <h3>Data Persistence</h3>
+               <div class="skill-card skill-devops reveal">
+                  <span class="skill-watermark" aria-hidden="true">♾️</span>
+                  <div class="skill-card-header">
+                     <span class="skill-icon">♾️</span>
+                     <h3>DevOps</h3>
+                  </div>
+                  <ul class="skill-tags">
+                     <li><img class="skill-logo" src="images/skills/jenkins.svg" alt="" width="16" height="16"> Jenkins</li>
+                     <li class="is-practice">🔁 CI/CD Pipelines</li>
+                     <li><img class="skill-logo" src="images/skills/sonarqube.svg" alt="" width="16" height="16"> SonarQube</li>
+                     <li>📦 Sonatype Nexus</li>
+                     <li><img class="skill-logo" src="images/skills/docker.svg" alt="" width="16" height="16"> Docker</li>
+                     <li><img class="skill-logo" src="images/skills/kubernetes.svg" alt="" width="16" height="16"> Kubernetes</li>
+                     <li><img class="skill-logo" src="images/skills/spinnaker.svg" alt="" width="16" height="16"> Spinnaker</li>
+                     <li><img class="skill-logo" src="images/skills/azure.svg" alt="" width="16" height="16"> Azure CLI</li>
+                     <li><img class="skill-logo" src="images/skills/azure.svg" alt="" width="16" height="16"> Azure Web Apps</li>
+                     <li><img class="skill-logo" src="images/skills/azure.svg" alt="" width="16" height="16"> Azure VMs</li>
+                     <li><img class="skill-logo" src="images/skills/bash.svg" alt="" width="16" height="16"> Bash / Unix</li>
+                     <li><img class="skill-logo" src="images/skills/tomcat.svg" alt="" width="16" height="16"> Tomcat</li>
+                     <li><img class="skill-logo" src="images/skills/nginx.svg" alt="" width="16" height="16"> Nginx</li>
+                     <li><img class="skill-logo" src="images/skills/git.svg" alt="" width="16" height="16"> Git</li>
+                  </ul>
                </div>
-               <ul class="skill-tags">
-                  <li><img class="skill-logo" src="images/skills/mysql.svg" alt="" width="16" height="16"> MySQL</li>
-                  <li><img class="skill-logo" src="images/skills/mssql.svg" alt="" width="16" height="16"> MS-SQL</li>
-                  <li><img class="skill-logo" src="images/skills/postgresql.svg" alt="" width="16" height="16"> PostgreSQL</li>
-                  <li><img class="skill-logo" src="images/skills/aws-aurora.svg" alt="" width="16" height="16"> Amazon Aurora</li>
-                  <li><img class="skill-logo" src="images/skills/mongodb.svg" alt="" width="16" height="16"> MongoDB</li>
-                  <li><img class="skill-logo" src="images/skills/redis.svg" alt="" width="16" height="16"> Redis</li>
-                  <li><img class="skill-logo" src="images/skills/azure.svg" alt="" width="16" height="16"> Azure Storage</li>
-               </ul>
-            </div>
 
-            <div class="skill-card skill-interchange reveal">
-               <span class="skill-watermark" aria-hidden="true">🔄</span>
-               <div class="skill-card-header">
-                  <span class="skill-icon">🔄</span>
-                  <h3>Data Interchange</h3>
+               <div class="skill-card skill-agile reveal">
+                  <span class="skill-watermark" aria-hidden="true">📋</span>
+                  <div class="skill-card-header">
+                     <span class="skill-icon">📋</span>
+                     <h3>Agile</h3>
+                  </div>
+                  <ul class="skill-tags">
+                     <li class="is-practice">🏉 Scrum</li>
+                     <li class="is-practice">📌 Kanban</li>
+                     <li><img class="skill-logo" src="images/skills/jira.svg" alt="" width="16" height="16"> Jira</li>
+                     <li><img class="skill-logo" src="images/skills/confluence.svg" alt="" width="16" height="16"> Confluence</li>
+                  </ul>
                </div>
-               <ul class="skill-tags">
-                  <li>📊 CSV</li>
-                  <li><img class="skill-logo" src="images/skills/xml.svg" alt="" width="16" height="16"> XML</li>
-                  <li><img class="skill-logo" src="images/skills/json.svg" alt="" width="16" height="16"> JSON</li>
-                  <li><img class="skill-logo" src="images/skills/mongodb.svg" alt="" width="16" height="16"> BSON</li>
-                  <li class="is-lang">🔀 XSL</li>
-                  <li class="is-lang">🧭 XPath</li>
-                  <li>🔧 JQ</li>
-                  <li>🧵 Jackson</li>
-               </ul>
-            </div>
-
-            <div class="skill-card skill-testing reveal">
-               <span class="skill-watermark" aria-hidden="true">✅</span>
-               <div class="skill-card-header">
-                  <span class="skill-icon">✅</span>
-                  <h3>Testing</h3>
-               </div>
-               <ul class="skill-tags">
-                  <li><img class="skill-logo" src="images/skills/junit.svg" alt="" width="16" height="16"> JUnit</li>
-                  <li><img class="skill-logo" src="images/skills/assertj.png" alt="" width="16" height="16"> AssertJ</li>
-                  <li>🎭 Mockito</li>
-                  <li>🎯 Hamcrest</li>
-                  <li>💪 PowerMock</li>
-                  <li>🧪 EasyMock</li>
-                  <li>🕸️ WireMock</li>
-                  <li>📋 REST-Assured</li>
-                  <li>🫙 Testcontainers</li>
-                  <li>🧰 LocalStack</li>
-                  <li>☁️ Floci</li>
-               </ul>
-            </div>
-
-            <div class="skill-card skill-frontend reveal">
-               <span class="skill-watermark" aria-hidden="true">🎨</span>
-               <div class="skill-card-header">
-                  <span class="skill-icon">🎨</span>
-                  <h3>Frontend</h3>
-               </div>
-               <ul class="skill-tags">
-                  <li class="is-lang"><img class="skill-logo" src="images/skills/html5.svg" alt="" width="16" height="16"> HTML</li>
-                  <li class="is-lang"><img class="skill-logo" src="images/skills/css3.svg" alt="" width="16" height="16"> CSS</li>
-                  <li><img class="skill-logo" src="images/skills/react.svg" alt="" width="16" height="16"> React</li>
-                  <li><img class="skill-logo" src="images/skills/nodejs.svg" alt="" width="16" height="16"> Node.js</li>
-               </ul>
-            </div>
-
-            <div class="skill-card skill-devops reveal">
-               <span class="skill-watermark" aria-hidden="true">♾️</span>
-               <div class="skill-card-header">
-                  <span class="skill-icon">♾️</span>
-                  <h3>DevOps</h3>
-               </div>
-               <ul class="skill-tags">
-                  <li><img class="skill-logo" src="images/skills/jenkins.svg" alt="" width="16" height="16"> Jenkins</li>
-                  <li class="is-practice">🔁 CI/CD Pipelines</li>
-                  <li><img class="skill-logo" src="images/skills/sonarqube.svg" alt="" width="16" height="16"> SonarQube</li>
-                  <li>📦 Sonatype Nexus</li>
-                  <li><img class="skill-logo" src="images/skills/docker.svg" alt="" width="16" height="16"> Docker</li>
-                  <li><img class="skill-logo" src="images/skills/kubernetes.svg" alt="" width="16" height="16"> Kubernetes</li>
-                  <li><img class="skill-logo" src="images/skills/spinnaker.svg" alt="" width="16" height="16"> Spinnaker</li>
-                  <li><img class="skill-logo" src="images/skills/azure.svg" alt="" width="16" height="16"> Azure CLI</li>
-                  <li><img class="skill-logo" src="images/skills/azure.svg" alt="" width="16" height="16"> Azure Web Apps</li>
-                  <li><img class="skill-logo" src="images/skills/azure.svg" alt="" width="16" height="16"> Azure VMs</li>
-                  <li><img class="skill-logo" src="images/skills/bash.svg" alt="" width="16" height="16"> Bash / Unix</li>
-                  <li><img class="skill-logo" src="images/skills/tomcat.svg" alt="" width="16" height="16"> Tomcat</li>
-                  <li><img class="skill-logo" src="images/skills/nginx.svg" alt="" width="16" height="16"> Nginx</li>
-                  <li><img class="skill-logo" src="images/skills/git.svg" alt="" width="16" height="16"> Git</li>
-               </ul>
-            </div>
-
-            <div class="skill-card skill-agile reveal">
-               <span class="skill-watermark" aria-hidden="true">📋</span>
-               <div class="skill-card-header">
-                  <span class="skill-icon">📋</span>
-                  <h3>Agile</h3>
-               </div>
-               <ul class="skill-tags">
-                  <li class="is-practice">🏉 Scrum</li>
-                  <li class="is-practice">📌 Kanban</li>
-                  <li><img class="skill-logo" src="images/skills/jira.svg" alt="" width="16" height="16"> Jira</li>
-                  <li><img class="skill-logo" src="images/skills/confluence.svg" alt="" width="16" height="16"> Confluence</li>
-               </ul>
             </div>
 
             <div class="skill-card skill-card-wide skill-social reveal">
