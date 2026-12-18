@@ -12,18 +12,45 @@
    var sections = document.querySelectorAll("section[id], header[id]");
    var navAnchors = document.querySelectorAll("[data-section]");
 
-   /* Mobile nav toggle */
+   /* Mobile nav: full-screen overlay menu. Locks page scroll while open,
+      and closes on a link tap, the Esc key, or a desktop-sized resize. */
+   var navIndicator = document.getElementById("nav-indicator");
+   var root = document.documentElement;
+
+   function setMenu(open) {
+      nav.classList.toggle("open", open);
+      root.classList.toggle("nav-locked", open);
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+   }
+
    navToggle.addEventListener("click", function () {
-      var isOpen = navLinks.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", isOpen);
+      setMenu(!nav.classList.contains("open"));
    });
 
-   navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-         navLinks.classList.remove("open");
-         navToggle.setAttribute("aria-expanded", "false");
-      });
+   nav.querySelectorAll(".nav-menu a, .nav-brand").forEach(function (link) {
+      link.addEventListener("click", function () { setMenu(false); });
    });
+
+   document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+         setMenu(false);
+         navToggle.focus();
+      }
+   });
+
+   /* Desktop: slide the soft pill behind the active link */
+   function moveIndicator() {
+      if (!navIndicator) { return; }
+      var active = navLinks.querySelector("a.active");
+      if (!active || !active.offsetWidth) {
+         navIndicator.classList.remove("is-visible");
+         return;
+      }
+      navIndicator.style.width = active.offsetWidth + "px";
+      navIndicator.style.transform = "translateX(" + active.offsetLeft + "px)";
+      navIndicator.classList.add("is-visible");
+   }
 
    /* Solid nav background + scroll progress + active nav link, batched on scroll */
    var sectionList = Array.prototype.slice.call(sections);
@@ -43,6 +70,7 @@
       navAnchors.forEach(function (a) {
          a.classList.toggle("active", a.getAttribute("data-section") === activeId);
       });
+      moveIndicator();
    }
 
    function onScroll() {
@@ -56,7 +84,13 @@
       updateActiveNav();
    }
    window.addEventListener("scroll", onScroll, { passive: true });
-   window.addEventListener("resize", updateActiveNav);
+   window.addEventListener("resize", function () {
+      if (window.innerWidth > 900 && nav.classList.contains("open")) { setMenu(false); }
+      updateActiveNav();
+   });
+   /* Link widths change once web fonts settle and as the pill condenses */
+   window.addEventListener("load", moveIndicator);
+   nav.querySelector(".nav-shell").addEventListener("transitionend", moveIndicator);
    onScroll();
 
    /* Collapsible timeline details: progressive enhancement, so content stays open without JS */

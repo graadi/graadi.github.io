@@ -84,87 +84,200 @@ img { max-width: 100%; }
    top: 0; left: 0;
    height: 3px;
    width: 0%;
-   background: var(--accent);
+   background: linear-gradient(90deg, var(--teal), var(--accent));
+   box-shadow: 0 0 10px rgba(240,96,0,.45);
    z-index: 1000;
    transition: width .1s linear;
 }
 
+/* Transparent over the hero, aligned with its content. Once scrolled it
+   condenses into a centred, frosted-glass pill (the glass lives on a
+   pseudo-element so the mobile overlay can still be fixed to the viewport). */
 .nav {
    position: fixed;
    top: 0; left: 0; right: 0;
    z-index: 900;
+   padding: 18px 6%;
+   pointer-events: none;
+   transition: padding .35s ease;
+}
+.nav-shell {
+   position: relative;
    display: flex;
    align-items: center;
-   justify-content: space-between;
-   padding: 18px 6%;
-   background: transparent;
-   transition: background .3s ease, box-shadow .3s ease, padding .3s ease;
+   gap: 18px;
+   max-width: var(--max-width-wide);
+   margin: 0 auto;
+   padding: 0;
+   pointer-events: auto;
+   transition: max-width .45s cubic-bezier(.2,.8,.2,1), padding .35s ease;
 }
-.nav.solid {
-   background: rgba(11, 36, 68, 0.92);
-   backdrop-filter: blur(6px);
-   padding: 12px 6%;
-   box-shadow: 0 2px 12px rgba(0,0,0,.15);
+.nav-shell::before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   z-index: -1;
+   border-radius: 999px;
+   background: rgba(11, 22, 40, .86);
+   border: 1px solid rgba(255,255,255,.1);
+   box-shadow:
+      0 18px 40px -18px rgba(0,0,0,.6),
+      inset 0 1px 0 rgba(255,255,255,.06);
+   -webkit-backdrop-filter: blur(14px) saturate(140%);
+           backdrop-filter: blur(14px) saturate(140%);
+   opacity: 0;
+   transform: scale(.98);
+   transition: opacity .35s ease, transform .35s ease;
+}
+.nav.solid { padding: 10px 6%; }
+.nav.solid .nav-shell {
+   max-width: 1000px;
+   padding: 6px 6px 6px 8px;
+}
+.nav.solid .nav-shell::before {
+   opacity: 1;
+   transform: none;
 }
 
 .nav-brand {
+   position: relative;
+   z-index: 2;
    display: flex;
    align-items: center;
+   gap: 10px;
+   margin-right: auto;
+   color: var(--white);
 }
 .logo-mark {
    width: 38px;
    height: 38px;
    display: block;
+   flex: none;
    transition: transform .3s ease;
 }
 .nav-brand:hover .logo-mark {
    transform: rotate(-6deg) scale(1.05);
 }
+/* The name joins the logo only once the hero (which shows it big) is gone */
+.nav-brand-name {
+   max-width: 0;
+   overflow: hidden;
+   white-space: nowrap;
+   font-size: 15px;
+   font-weight: 700;
+   letter-spacing: .01em;
+   opacity: 0;
+   transition: max-width .45s ease, opacity .3s ease;
+}
+.nav.solid .nav-brand-name {
+   max-width: 160px;
+   opacity: 1;
+}
 
+/* Desktop links, with a soft pill gliding behind the active one */
+.nav-menu-inner { position: relative; }
 .nav-links {
    display: flex;
-   gap: 32px;
+   gap: 2px;
 }
 .nav-links a {
+   position: relative;
+   z-index: 1;
+   display: block;
+   padding: 8px 14px;
+   border-radius: 999px;
    font-size: 14px;
    font-weight: 600;
-   letter-spacing: .3px;
-   color: rgba(255,255,255,.75);
-   padding: 6px 0;
-   border-bottom: 2px solid transparent;
-   transition: color .2s ease, border-color .2s ease;
+   letter-spacing: .2px;
+   color: rgba(255,255,255,.72);
+   transition: color .2s ease;
 }
 .nav-links a:hover,
-.nav-links a.active {
-   color: var(--white);
-   border-color: var(--accent);
-}
-.nav-links a:focus {
-   outline: none;
-}
+.nav-links a.active { color: var(--white); }
+.nav-links a:focus { outline: none; }
 .nav-links a:focus-visible {
    outline: 2px solid rgba(255,255,255,.6);
-   outline-offset: 4px;
-   border-radius: 2px;
+   outline-offset: 2px;
+}
+.nav-num,
+.nav-emoji,
+.nav-menu-extra { display: none; }
+
+.nav-indicator {
+   position: absolute;
+   top: 0;
+   left: 0;
+   height: 100%;
+   width: 0;
+   border-radius: 999px;
+   background: rgba(255,255,255,.1);
+   box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.1),
+      inset 0 -2px 0 var(--accent);
+   opacity: 0;
+   pointer-events: none;
+   transition: transform .45s cubic-bezier(.2,.8,.2,1), width .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
+}
+.nav-indicator.is-visible { opacity: 1; }
+
+.nav-cta {
+   flex: none;
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   height: 38px;
+   padding: 0 16px;
+   border-radius: 999px;
+   font-size: 13.5px;
+   font-weight: 600;
+   color: var(--white);
+   background: var(--accent);
+   box-shadow: 0 8px 20px -10px rgba(240,96,0,.9);
+   transition: transform .25s ease, box-shadow .25s ease;
+}
+.nav-cta:hover {
+   transform: translateY(-1px);
+   box-shadow: 0 12px 24px -10px rgba(240,96,0,1);
 }
 
+/* Hamburger that morphs into a cross */
 .nav-toggle {
+   position: relative;
+   z-index: 2;
    display: none;
    flex-direction: column;
-   justify-content: space-between;
-   width: 26px;
-   height: 18px;
-   background: none;
-   border: none;
-   padding: 0;
+   justify-content: center;
+   gap: 5px;
+   width: 44px;
+   height: 44px;
+   padding: 0 12px;
+   border-radius: 50%;
+   background: rgba(255,255,255,.06);
+   border: 1px solid rgba(255,255,255,.14);
    cursor: pointer;
+   transition: background .25s ease;
 }
+.nav-toggle:hover { background: rgba(255,255,255,.12); }
 .nav-toggle span {
    display: block;
    height: 2px;
    width: 100%;
    background: var(--white);
    border-radius: 2px;
+   transition: transform .3s ease, opacity .2s ease;
+}
+.nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+.nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+html.nav-locked { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+   .nav,
+   .nav-shell,
+   .nav-shell::before,
+   .nav-brand-name,
+   .nav-indicator { transition: none; }
 }
 
 /* ------------------------------------------------------------------ */
@@ -2184,6 +2297,9 @@ img { max-width: 100%; }
    earlier than the other tablet rules because quarter-width tiles get too
    narrow for their header + count below ~1000px. */
 @media (max-width: 1000px) {
+   /* Nav: drop the name from the pill so the links and button still fit */
+   .nav.solid .nav-brand-name { max-width: 0; opacity: 0; }
+
    /* About: everything stacks; the story sits above the "Currently" card */
    .about-top { grid-template-columns: minmax(0, 1fr); }
    .about-lead { max-width: none; }
@@ -2248,6 +2364,107 @@ img { max-width: 100%; }
 }
 
 @media (max-width: 900px) {
+   /* Nav: logo, name and a menu button; the links move into a full-screen
+      overlay styled like the hero, with large numbered links fading in turn */
+   .nav.solid .nav-shell { max-width: 560px; }
+   .nav.solid .nav-brand-name { max-width: 160px; opacity: 1; }
+   .nav-cta { display: none; }
+   .nav-toggle { display: flex; }
+   .nav-indicator { display: none; }
+
+   .nav-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      padding: 110px 10% 48px;
+      overflow-y: auto;
+      background:
+         radial-gradient(circle at 15% 15%, rgba(17,171,176,.2), transparent 45%),
+         radial-gradient(circle at 90% 85%, rgba(240,96,0,.16), transparent 45%),
+         linear-gradient(160deg, var(--near-black), var(--navy));
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, visibility 0s linear .3s;
+   }
+   .nav-menu::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.5px);
+      background-size: 32px 32px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 40% 45%, #000 20%, transparent 80%);
+              mask-image: radial-gradient(ellipse 80% 60% at 40% 45%, #000 20%, transparent 80%);
+   }
+   .nav.open .nav-menu {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .3s ease;
+   }
+   .nav-menu-inner {
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+   }
+
+   .nav-links {
+      flex-direction: column;
+      gap: 6px;
+   }
+   .nav-links li {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .35s ease, transform .35s ease;
+   }
+   .nav.open .nav-links li {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(.08s + var(--i) * .06s);
+   }
+   .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-radius: 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: clamp(24px, 6vw, 32px);
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: rgba(255,255,255,.82);
+   }
+   .nav-links a.active { color: var(--white); }
+   .nav-num {
+      display: inline-block;
+      min-width: 2ch;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--teal);
+   }
+   .nav-links a.active .nav-num { color: var(--accent); }
+   .nav-emoji {
+      display: inline-block;
+      font-size: .8em;
+   }
+
+   .nav-menu-extra {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 36px;
+      opacity: 0;
+      transition: opacity .35s ease;
+   }
+   .nav.open .nav-menu-extra {
+      opacity: 1;
+      transition-delay: .45s;
+   }
+   .nav-menu-extra .social { gap: 12px; }
+
    /* Timeline: two tracks, with the years sitting above each card */
    .timeline { --rail-w: 52px; }
    .timeline::before { left: calc(var(--rail-w) / 2 - 1px); }
@@ -2292,23 +2509,6 @@ img { max-width: 100%; }
 }
 
 @media (max-width: 700px) {
-   .nav-links {
-      position: fixed;
-      top: 0; right: 0;
-      height: 100vh;
-      width: 220px;
-      flex-direction: column;
-      justify-content: center;
-      gap: 28px;
-      background: rgba(11, 36, 68, 0.97);
-      backdrop-filter: blur(6px);
-      transform: translateX(100%);
-      transition: transform .3s ease;
-      padding-left: 40px;
-   }
-   .nav-links.open { transform: translateX(0); }
-   .nav-toggle { display: flex; }
-
    .section { padding: 80px 6%; }
 
    .hero-actions .social { margin-left: 0; }
