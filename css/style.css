@@ -1997,44 +1997,184 @@ img { max-width: 100%; }
 /* Footer                                                              */
 /* ------------------------------------------------------------------ */
 
+/* Sign-off: a bookend to the hero, with the same navy gradient, glows and
+   dot grid, a closing call to action beside a mini terminal that "logs
+   out", then link columns and a slim bottom bar. */
 .footer {
-   background: var(--near-black);
-   color: rgba(255,255,255,.6);
-   padding: 50px 6% 40px;
-   text-align: center;
+   position: relative;
+   isolation: isolate;
+   overflow: hidden;
+   padding: 90px 6% 28px;
+   color: rgba(255,255,255,.62);
+   background:
+      radial-gradient(circle at 15% 10%, rgba(17,171,176,.16), transparent 40%),
+      radial-gradient(circle at 90% 35%, rgba(240,96,0,.13), transparent 40%),
+      linear-gradient(200deg, var(--navy), var(--near-black) 70%);
 }
+/* Teal → orange hairline along the top edge */
+.footer::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   height: 2px;
+   background: linear-gradient(90deg, var(--teal), var(--accent));
+   opacity: .8;
+}
+/* Faint dot grid, strongest behind the call to action */
+.footer::after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   z-index: -1;
+   background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.5px);
+   background-size: 32px 32px;
+   -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 20%, #000 15%, transparent 75%);
+           mask-image: radial-gradient(ellipse 70% 55% at 50% 20%, #000 15%, transparent 75%);
+}
+
 .footer-inner {
-   max-width: var(--max-width);
+   max-width: var(--max-width-wide);
    margin: 0 auto;
-   display: flex;
-   flex-direction: column;
+}
+
+/* Call to action */
+.footer-cta {
+   display: grid;
+   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
    align-items: center;
-   gap: 20px;
+   gap: 56px;
+   padding-bottom: 64px;
 }
-.social-footer a {
-   width: 38px;
-   height: 38px;
-   border-color: rgba(255,255,255,.15);
+.footer-eyebrow {
+   margin: 0 0 12px;
+   font-size: 13px;
+   font-weight: 700;
+   letter-spacing: .12em;
+   text-transform: uppercase;
+   color: var(--teal);
 }
-.social-footer a svg { width: 16px; height: 16px; }
+.footer-title {
+   margin: 0 0 18px;
+   font-size: clamp(28px, 3.4vw, 42px);
+   line-height: 1.15;
+   letter-spacing: -.01em;
+   color: var(--white);
+}
+.footer-title span {
+   background: linear-gradient(90deg, var(--teal), var(--accent));
+   -webkit-background-clip: text;
+           background-clip: text;
+   color: transparent;
+}
+.footer-lead {
+   max-width: 520px;
+   margin: 0 0 28px;
+   font-size: 16px;
+   color: rgba(255,255,255,.68);
+}
+.footer-actions {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 12px;
+}
+
+/* Mini terminal: reuses the hero terminal, smaller and flat */
+.terminal-mini .terminal-body {
+   min-height: 0;
+   padding: 18px 20px 20px;
+   font-size: 13.5px;
+}
+
+/* Link columns */
+.footer-grid {
+   display: grid;
+   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+   gap: 40px;
+   padding: 44px 0;
+   border-top: 1px solid rgba(255,255,255,.09);
+   border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.footer-logo {
+   display: inline-flex;
+   align-items: center;
+   gap: 12px;
+   margin-bottom: 14px;
+   font-size: 18px;
+   font-weight: 700;
+   color: var(--white);
+}
+.footer-logo .logo-mark { width: 34px; height: 34px; }
+.footer-logo:hover .logo-mark { transform: rotate(-6deg) scale(1.05); }
+.footer-brand p {
+   margin: 0;
+   font-size: 14px;
+   line-height: 1.8;
+}
+.footer-col h3 {
+   margin: 0 0 14px;
+   font-size: 12px;
+   font-weight: 700;
+   letter-spacing: .14em;
+   text-transform: uppercase;
+   color: rgba(255,255,255,.45);
+}
+.footer-col li + li { margin-top: 8px; }
+.footer-col a {
+   display: inline-flex;
+   align-items: center;
+   gap: 10px;
+   font-size: 14.5px;
+   color: rgba(255,255,255,.78);
+   transition: color .2s ease, transform .2s ease;
+}
+.footer-col a:hover {
+   color: var(--white);
+   transform: translateX(3px);
+}
+.footer-social svg {
+   width: 16px;
+   height: 16px;
+   flex: none;
+   color: var(--teal);
+}
+
+/* Bottom bar */
+.footer-bottom {
+   display: flex;
+   align-items: center;
+   gap: 16px 24px;
+   padding-top: 24px;
+   font-size: 13px;
+}
+.footer-note,
+.footer-made { margin: 0; }
+.footer-made {
+   flex: 1;
+   text-align: right;
+   color: rgba(255,255,255,.42);
+}
 
 .go-top {
+   flex: none;
    display: flex;
    align-items: center;
    justify-content: center;
-   width: 38px;
-   height: 38px;
+   width: 40px;
+   height: 40px;
    border-radius: 50%;
-   background: rgba(255,255,255,.06);
-   transition: background .2s ease;
+   color: var(--white);
+   border: 1px solid rgba(255,255,255,.18);
+   background: rgba(255,255,255,.04);
+   transition: background .25s ease, border-color .25s ease, transform .25s ease;
 }
-.go-top:hover { background: var(--accent); }
+.go-top:hover {
+   background: var(--accent);
+   border-color: var(--accent);
+   transform: translateY(-3px);
+}
 .go-top svg { width: 16px; height: 16px; }
-
-.footer-note {
-   font-size: 13px;
-   margin: 0;
-}
 
 /* ------------------------------------------------------------------ */
 /* Responsive                                                          */
@@ -2067,6 +2207,19 @@ img { max-width: 100%; }
    .terminal:hover { transform: none; }
    .terminal-body { min-height: 0; }
    .hero { padding-bottom: 120px; }
+
+   /* Footer: centred call to action with the mini terminal underneath */
+   .footer-cta {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+   }
+   .footer-lead { margin-left: auto; margin-right: auto; }
+   .footer-actions { justify-content: center; }
+   .terminal-mini,
+   .terminal-mini:hover { transform: none; }
 
    /* Skills: two columns; the theme columns dissolve so cards with similar
       pill counts pair up, and the rest run full width */
@@ -2228,6 +2381,25 @@ img { max-width: 100%; }
    .timeline-head { align-items: flex-start; }
    .org-logo { width: 40px; height: 40px; }
    .timeline-card h3 { font-size: 17px; }
+
+   /* Footer: brand across the top, the two link columns side by side,
+      then a centred, stacked bottom bar */
+   .footer { padding-top: 70px; }
+   .footer-cta { padding-bottom: 52px; }
+   .footer-actions .btn { flex: 1 1 220px; justify-content: center; }
+   .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 24px;
+      padding: 36px 0;
+   }
+   .footer-brand { grid-column: 1 / -1; }
+   .footer-bottom {
+      flex-direction: column;
+      text-align: center;
+      gap: 12px;
+   }
+   .footer-made { text-align: center; }
+   .footer-bottom .go-top { order: -1; }
 }
 
 @media (max-width: 400px) {

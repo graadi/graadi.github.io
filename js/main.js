@@ -83,12 +83,12 @@
 
    /* Hero terminal: type each line in turn. The full text is in the markup,
       so without JS (or with reduced motion) it simply shows complete. */
-   var termLines = document.querySelectorAll(".terminal .term-line");
+   var termLines = document.querySelectorAll(".hero .terminal .term-line");
    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
    if (termLines.length && !reduceMotion) {
-      var termBody = document.querySelector(".terminal-body");
-      var caret = document.querySelector(".terminal .term-caret");
+      var termBody = document.querySelector(".hero .terminal-body");
+      var caret = document.querySelector(".hero .terminal .term-caret");
       var texts = Array.prototype.map.call(termLines, function (line) {
          return line.textContent;
       });
@@ -175,4 +175,10 @@
    document.querySelectorAll(".reveal").forEach(function (el) {
       revealObserver.observe(el);
    });
+
+   /* Footer copyright year stays current */
+   var footerYear = document.getElementById("footer-year");
+   if (footerYear) {
+      footerYear.textContent = new Date().getFullYear();
+   }
 })();
